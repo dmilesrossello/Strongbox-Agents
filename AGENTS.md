@@ -4,6 +4,8 @@ This is the shared operating guide for Codex and Claude. The companion [Strongbo
 
 ## Role briefs
 
+The full brief for each role is in `agents/<role>.md` (installed in the website repo as `.claude/agents/<role>.md`). Codex: follow that file as your brief and ignore its YAML header, which is Claude-only config. The table below is the summary.
+
 | Role | Assignment | Required handoff |
 | --- | --- | --- |
 | Orchestrator | Turn the brief into acceptance criteria, order dependent tasks, and assign an owner and reviewer. Resolve conflicts and track launch decisions. | Prioritized issues with owners, dependencies, and acceptance criteria. |
@@ -12,7 +14,7 @@ This is the shared operating guide for Codex and Claude. The companion [Strongbo
 | Frontend developer | Implement the responsive site and bilingual navigation. Verify keyboard interaction, links, and locale metadata. | A PR with preview instructions and evidence for each acceptance criterion. |
 | Backend developer | Implement APIs, storage, and authentication when a feature requires them. Define errors, validation, and permissions with the frontend owner. | API contracts, configuration names, migration instructions, and tests for success and failure paths. |
 | QA and security reviewer | Independently review the diff, exercise critical journeys, check accessibility and permissions, and verify fixes. | Findings with severity, affected code, expected behavior, and retest evidence. |
-| DevOps engineer | Configure Sites deployment, record the source revision, verify the live preview, and document rollback. | Deployment URL, commit SHA, verification results, and rollback steps. |
+| DevOps engineer | Configure hosting and deploys as recorded in the website's `docs/architecture.md`, record the source revision, verify the live preview, and document rollback. | Deployment URL, commit SHA, verification results, and rollback steps. |
 
 A role is an assignment for the current task. One assistant can cover several roles. Use the other assistant for independent review when available.
 
@@ -22,7 +24,7 @@ A role is an assignment for the current task. One assistant can cover several ro
 2. Update from the default branch and work on a dedicated branch such as `codex/12-bilingual-nav` or `claude/12-bilingual-nav`. Check for an existing branch or PR before starting.
 3. Open or update a pull request and link the issue. Paste the handoff below into the PR description. Include exact verification commands and note any checks still pending.
 4. Give the other assistant the PR URL and the intended next action. Review the current PR head. Record findings on the PR when authorized, then return the change to its owner for fixes.
-5. Update the handoff after fixes. Merge or deploy within the owner's authorization. Record the deployed revision and preview URL in the PR.
+5. Update the handoff after fixes. Daniel merges; neither assistant merges or deploys to production without his explicit go-ahead. Record the deployed revision and preview URL in the PR.
 
 Both repositories are public. Keep credentials, private source documents, and unpublished brand assets in their authorized locations. Use environment or hosting secrets for credentials. Record references and approval status in GitHub.
 

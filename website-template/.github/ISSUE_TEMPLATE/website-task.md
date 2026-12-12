@@ -5,6 +5,8 @@ title: ""
 labels: agents
 ---
 
+<!-- Mention @claude to give this to Claude (label owner:claude), or give the issue URL to
+     Codex (label owner:codex). One owner per issue. -->
 @claude
 
 **Goal**

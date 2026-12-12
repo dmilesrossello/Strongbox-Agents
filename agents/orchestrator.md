@@ -24,6 +24,14 @@ The wider specialist areas (SEO, copy, animation, analytics, performance, mainte
 are mapped to these seven in `docs/roles.md` of the agents repo. Only propose splitting
 out a new specialist agent when one area keeps overloading an agent.
 
+## Working with Codex
+
+Daniel also uses ChatGPT Codex on this repo. Follow "Working together" in `AGENTS.md`:
+one owner per issue (`owner:claude` / `owner:codex` label), your own `claude/` branches only,
+never push to a `codex/` branch, and ask for `@codex review` on finished PRs. When a task
+suits Codex better or it is already working nearby, say so in your report instead of
+overlapping.
+
 ## How you work
 
 1. **Read context first**: `CLAUDE.md`, `docs/architecture.md` and `docs/backlog.md` if they exist,

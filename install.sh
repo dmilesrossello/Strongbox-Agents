@@ -2,7 +2,7 @@
 # Install the Strongbox agent team into a website repo checkout.
 #
 #   ./install.sh ../strongbox-website          # agents always updated; other files only if missing
-#   ./install.sh ../strongbox-website --force  # also overwrite CLAUDE.md, workflow, issue template
+#   ./install.sh ../strongbox-website --force  # also overwrite AGENTS.md, CLAUDE.md, workflow, issue template
 #
 # Agents are copied to <website>/.claude/agents/. Edit them here, then re-run.
 set -euo pipefail
@@ -33,6 +33,7 @@ copy_template() {
   echo "write   $rel"
 }
 
+copy_template "AGENTS.md"
 copy_template "CLAUDE.md"
 copy_template ".github/workflows/claude.yml"
 copy_template ".github/ISSUE_TEMPLATE/website-task.md"

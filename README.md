@@ -38,7 +38,8 @@ database, integrations, maintenance...) are folded into these seven for now. See
 ```
 agents/                      the seven agent definitions (source of truth)
 website-template/            files installed into the website repo
-  CLAUDE.md                  shared project rules + brand kit summary
+  AGENTS.md                  shared rules for Claude + Codex, brand kit summary
+  CLAUDE.md                  imports AGENTS.md + Claude-only notes
   .github/workflows/claude.yml   runs the team on @claude mentions
   .github/ISSUE_TEMPLATE/website-task.md
 docs/roles.md                specialist areas -> agents
@@ -79,6 +80,23 @@ A good first issue:
 > @claude Scaffold the site: confirm the stack in docs/architecture.md, set up Astro with
 > the brand tokens, ES/EN routing, a home page using the brand kit copy, CI and a GitHub
 > Pages deploy.
+
+## Working with ChatGPT Codex
+
+Both assistants read the same rules: `AGENTS.md` in the website repo (Codex reads it
+directly; Claude reads it through `CLAUDE.md`, which is just `@AGENTS.md` plus a few
+Claude-only notes). The short version:
+
+- One issue, one owner: label it `owner:claude` or `owner:codex`.
+- Branches: `claude/<issue>-<slug>` and `codex/<issue>-<slug>`; nobody pushes to `main`
+  or to the other's branch.
+- Cross-review: `@codex review` on Claude's PRs, `@claude review this PR as
+  qa-security-reviewer` on Codex's PRs.
+- Daniel merges.
+
+Codex needs write access to push: in GitHub → Settings → Applications → *ChatGPT
+Codex Connector* → Configure, give it access to both repos. To push from the Mac
+terminal, run `gh auth login` then `gh auth setup-git` once.
 
 ## Changing the team
 
